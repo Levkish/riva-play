@@ -1,0 +1,5 @@
+Poly Haven · CC0
+https://polyhaven.com/a/kloppenheim_06_puresky
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/forest_ground_04
+HDRLoader.js from Three.js (MIT, see ../LICENSE).

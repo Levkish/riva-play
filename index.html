@@ -1,0 +1,113 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="riva-car" content="gt"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="data:,"><title>RIVA / 01</title>
+<link rel="stylesheet" href="./pass/pass.css?v=pass14">
+<style>
+body{margin:0;overflow:hidden;background:#142534;color:white;font:600 14px Arial}#hud{position:absolute;inset:4%;pointer-events:none;text-shadow:0 2px 6px #1238}b{color:#caff52}header,footer{display:flex;justify-content:space-between;align-items:center}header{letter-spacing:2px}footer{position:absolute;bottom:0;width:100%;align-items:end}#map{background:#0b1c2ecc;border-radius:20px}#speed{font:bold italic 72px Arial}#note{position:absolute;top:10%;left:50%;transform:translateX(-50%);background:#102030e6;padding:14px 24px;border-radius:9px;text-align:center}small{background:#102030bd;padding:10px;border-radius:6px}
+@media(max-width:1250px){small{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;padding:4px}footer{bottom:12px;padding-bottom:20px}#map{width:145px}#speed{font-size:48px}}#viewName{position:absolute;top:34px;right:0;background:#102030ce;border-left:3px solid #caff52;padding:8px 14px}body>canvas{touch-action:none;width:100vw;height:100vh}#atlas nav{max-height:92vh;overflow:auto}small{max-width:65vw;white-space:normal;text-align:center;line-height:1.6} @media(max-width:1250px){small{max-width:90vw;width:max-content}footer{padding-bottom:38px}} #atlas:not([hidden]){display:flex;align-items:center;justify-content:center;gap:3vw;position:fixed;inset:0;background:#0b1c25f7;z-index:10}#atlas canvas{width:min(89vh,65vw);border-radius:14px}nav{display:grid;gap:1vh;width:clamp(170px,23vw,300px)}nav button{font:600 clamp(12px,1.15vw,18px) Arial;border:0;text-align:left;background:#27434f;color:white;padding:1.55vh;border-radius:6px;cursor:pointer}nav button:hover{color:#10202a;background:#caff52}nav p{margin:4px 0;font:14px Arial;line-height:1.4}nav b{font-size:clamp(14px,1.7vw,24px)}#note{border-left:3px solid #d5ff64;border-radius:4px;max-width:90vw;width:max-content}nav button{padding:1.35vh 10px;font-size:clamp(11px,1vw,17px)}small{transition:opacity .3s} @media(max-width:1350px){small{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;font-size:11px;padding:5px}footer{padding-bottom:40px}} .driving small{opacity:0}header{font-size:clamp(10px,1vw,15px)}#map{border:2px solid #ffffff85;border-radius:50%;aspect-ratio:1/1;object-fit:cover}#note{top:7%;font-size:clamp(12px,1.25vw,18px)}#speed{font-variant-numeric:tabular-nums}footer>div{border-bottom:4px solid #ceff41;padding:0 6px;background:linear-gradient(0deg,#0b18258a,transparent)} @media(max-width:1000px){#map{width:128px;height:128px}footer{padding-bottom:29px}}#note{top:-1.6%;padding:8px 18px}footer{bottom:0;padding-bottom:24px}small{position:fixed;bottom:1%;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;font-size:clamp(10px,1vw,14px);padding:4px 12px}header{filter:drop-shadow(0 1px 3px #142434)}@media(max-width:780px){#note{top:6%}small{width:93vw}footer{padding-bottom:38px}} </style>
+<div id="atlas" hidden><canvas width="1200" height="1200"></canvas><nav><b>Вересковый край</b><p>4 × 4 км　·　M — закрыть</p><p>⚑ — старт и личный рекорд. Выбор точки прервёт заезд.</p></nav></div><div id=hud><header><span>RIVA <b> / 01</b>　 ВЕРЕСКОВЫЙ КРАЙ</span><span>SLK 55 AMG　<b>2012</b></span></header><div id=viewName hidden></div><div id=note>Загрузка региона…</div><footer><canvas id=map width=210 height=170></canvas><small>N Перевал · F3 Физика · P Режим · T Полигон · M Карта　·　WASD Езда　·　Пробел Ручник　·　C Камера　·　R Сброс　·　V <span id="audio">Звук</span>　·　H Интерфейс　·　G Режим <span id=quality>Высокое</span></small><div><span id=speed>0</span> КМ/Ч</div></footer></div>
+<script type=importmap>{
+  "imports": {
+    "./pass.js":"./pass.js?v=pass12",
+    "./pass-ridges.js":"./pass-ridges.js?v=pass12",
+    "./coupe.js":"./coupe.js?v=pass12",
+    "./atlas.js":"./atlas.js?v=pass6",
+    "./motor.js":"./motor.js?v=pass14",
+    "./tyre-work.js":"./tyre-work.js?v=pass7",
+    "./woodland.js":"./woodland.js?v=pass12",
+    "./effects.js":"./effects.js?v=pass8",
+    "./landscape.js":"./landscape.js?v=pass10",
+    "./countryside.js":"./countryside.js?v=pass6",
+    "./vehicle.js":"./vehicle.js?v=pass12",
+    "./slk-materials.mjs":"./slk-materials.mjs?v=pass12",
+    "./telemetry.js":"./telemetry.js?v=pass6",
+    "./camera.js":"./camera.js?v=pass10",
+    "./pass/paddock.js":"./pass/paddock.js?v=pass10",
+    "./pass/waymarks.js":"./pass/waymarks.js?v=pass10",
+    "./pass/moor.js":"./pass/moor.js?v=pass12",
+    "./pass/irradiance.js":"./pass/irradiance.js?v=pass12",
+    "./pass/surface.js":"./pass/surface.js?v=pass12",
+    "./pass/ravines.js":"./pass/ravines.js?v=pass12",
+    "./pass/probe.js":"./pass/probe.js?v=pass12",
+    "./pass/stone.js":"./pass/stone.js?v=pass12",
+    "./pass/ribbon.js":"./pass/ribbon.js?v=pass12",
+    "./pass/verge.js":"./pass/verge.js?v=pass12",
+    "./summer/antialias.js":"./summer/antialias.js?v=pass13",
+    "./pass/trail.js":"./pass/trail.js?v=pass10",
+    "./pass/massif.js":"./pass/massif.js?v=pass10",
+    "./pass/basin.js":"./pass/basin.js?v=pass12",
+    "./pass/cockpit.js":"./pass/cockpit.js?v=pass10",
+    "./pass/contact.js":"./pass/contact.js?v=pass10",
+    "./pass/game.js":"./pass/game.js?v=pass10",
+    "./pass/garage.js":"./pass/garage.js?v=pass10",
+    "./pass/ghost.js":"./pass/ghost.js?v=pass10",
+    "./pass/input.js":"./pass/input.js?v=pass10",
+    "./pass/instruments.js":"./pass/instruments.js?v=pass10",
+    "./pass/loading.js":"./pass/loading.js?v=pass10",
+    "./pass/loch.js":"./pass/loch.js?v=pass10",
+    "./pass/lodge.js":"./pass/lodge.js?v=pass10",
+    "./pass/markers.js":"./pass/markers.js?v=pass10",
+    "./pass/meadow.js":"./pass/meadow.js?v=pass12",
+    "./pass/panel.js":"./pass/panel.js?v=pass14",
+    "./pass/photo.js":"./pass/photo.js?v=pass10",
+    "./pass/review.js":"./pass/review.js?v=pass10",
+    "./pass/stage.js":"./pass/stage.js?v=pass10",
+    "./pass/static.js":"./pass/static.js?v=pass12",
+    "three": "./three.module.min.js",
+    "./region.js": "./region.js?v=loch1",
+    "./summer/grove.js": "./summer/grove.js?v=loch1",
+    "./summer/finish.js": "./summer/finish.js?v=pass13",
+    "./summer/daylight.js": "./summer/daylight.js?v=pass13",
+    "./summer/atmosphere.js": "./summer/atmosphere.js?v=pass13",
+    "./summer/shafts.js": "./summer/shafts.js?v=pass13",
+    "./summer/pavement.js": "./summer/pavement.js?v=pass12",
+    "./chassis.js":"./chassis.js?v=drift2","./handling.js": "./handling.js?v=drift3",
+    "./summer/sward.js":"./summer/sward.js?v=pass6","./lane-grass.js": "./lane-grass.js?v=pass6"
+  }
+}</script>
+<script type="module">
+if(location.protocol!=='file:'&&!location.search)history.replaceState(null,'','?pass'+location.hash)
+
+if(location.protocol==='file:'){
+  document.getElementById('hud').hidden=true
+  document.title='RIVA · Локальный запуск'
+  const screen=document.createElement('main')
+  screen.id='local-launch'
+  screen.innerHTML=`
+    <style>
+      body{overflow:auto;background:linear-gradient(125deg,#142c3b,#081117);min-height:100vh;display:grid;place-items:center}
+      main{width:min(510px,86vw);padding:32px 0;font:16px/1.5 "Segoe UI",sans-serif}
+      main b{letter-spacing:.15em;font-size:13px}
+      main h1{font:italic 800 clamp(30px,6vw,48px)/1.08 Arial;margin:14px 0 24px}
+      main p{color:#c6d3db}main code{color:white;font-weight:bold}
+      main a,main button{display:inline-block;padding:12px 16px;margin:3px 4px 3px 0;border-radius:4px;background:#d5ff49;color:#102030;font:700 15px "Segoe UI",sans-serif;text-decoration:none;cursor:pointer;border:none}
+      main a+a,main button{background:#263f4c;color:white}
+      main a:hover,main button:hover{background:white;color:#102030}
+    </style>
+    <b>RIVA　/　01</b><h1>Локальный запуск</h1>
+    <p role="status">Проверяю локальный сервер…</p>
+    <div hidden><a href="http://127.0.0.1:8142/?pass">Перевал</a><a href="http://127.0.0.1:8142/?pass&eco">Eco</a><a href="http://127.0.0.1:8142/">Регион</a></div>
+    <p>Для запуска игры из папки дважды нажми <code>start-pass.cmd</code>. Для слабого ПК выбери <code>start-pass-eco.cmd</code>, для открытого региона — <code>start.cmd</code>.</p>
+    <p>Нужен Python 3. Браузер откроется сам. Оставь окно сервера открытым до конца игры.</p>
+    <button hidden>Проверить снова</button>`
+  document.body.append(screen)
+  const probe=new Image(),status=screen.querySelector('[role=status]'),retry=screen.querySelector('button')
+  const timer=setTimeout(()=>finish(false),3000)
+  function finish(ok){
+    clearTimeout(timer)
+    status.textContent=ok?'Сервер RIVA работает. Выбери, где начать.':'Сервер RIVA на порте 8142 недоступен. Для загрузки моделей нужен локальный сервер.'
+    screen.querySelector('div').hidden=!ok
+    retry.hidden=ok
+  }
+  retry.onclick=()=>location.reload()
+  probe.onload=()=>finish(true)
+  probe.onerror=()=>finish(false)
+  probe.src='http://127.0.0.1:8142/summer/oak-2.webp?check='+Date.now()
+}else{
+  import('./highlands.js?v=pass14').catch(error=>{
+    const note=document.getElementById('note')
+    note.hidden=false
+    note.textContent='Ошибка запуска · '+error.message
+    throw error
+  })
+}
+</script>
+
